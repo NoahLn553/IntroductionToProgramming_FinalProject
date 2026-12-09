@@ -5,6 +5,10 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+/**
+ * Class of Address
+ * @author Noah Legon-Nolet
+ */
 @Getter
 @Setter
 @ToString
@@ -37,6 +41,11 @@ public class Address {
         }
     }
 
+    /**
+     * Checks if the postal code is valid by checking if it follows a code like this "A1B2C3"
+     * @param postalCode postal code provided
+     * @return true or false depending on if the postal code is valid or not
+     */
     private static boolean isPostalCodeValid (String postalCode) {
         if (postalCode == null || postalCode.length() != 6) {
             return false;
