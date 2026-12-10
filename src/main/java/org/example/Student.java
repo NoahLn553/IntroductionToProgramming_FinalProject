@@ -65,4 +65,31 @@ public class Student {
 
         return true;
     }
+
+    public String toSimplifiedString() {
+        return "Course{" +
+                "student id='" + studentId + '\'' +
+                ",student name='" + studentName + '\'' +
+                ",department='" + department + '\'' +
+                '}';
+    }
+
+    @Override
+    public String toString() {
+        String message = "Student{" +
+                "student id='" + studentId + '\'' +
+                ",student name='" + studentName + '\'' +
+                ",gender='" + gender + '\'' +
+                ",address='" + address + '\'' +
+                ",department='" + department + '\'' +
+                ", registered courses=[";
+
+        for (Course course : registeredCourses) {
+            message += course.toSimplifiedString() + ", ";
+        }
+
+        message += ']';
+
+        return message;
+    }
 }

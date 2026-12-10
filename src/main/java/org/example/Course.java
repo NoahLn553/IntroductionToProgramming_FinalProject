@@ -18,4 +18,13 @@ public class Course {
     private ArrayList<Student> registeredStudents;
 
     private static int nextId = 1;
+
+    public String toSimplifiedString() {
+        return "Course{" +
+                "course id='" + courseId + '\'' +
+                ",course name='" + courseName + '\'' +
+                ",credits='" + credits + '\'' +
+                ",department='" + department + '\'' +
+                '}';
+    }
 }
