@@ -6,6 +6,10 @@ import lombok.Setter;
 
 import java.util.ArrayList;
 
+/**
+ * Class of Student
+ * @author Noah Legon-Nolet
+ */
 @EqualsAndHashCode
 @Setter
 @Getter
@@ -23,18 +27,28 @@ public class Student {
         MALE, FEMALE
     }
 
+    /**
+     * registers a course to a student and adds the student to the registered student courses while giving all assignments null
+     * @param course the course received
+     * @return true or false based on if the registration worked
+     */
     public boolean registerCourse(Course course) {
-        if (registeredCourses.contains(course)) {
+        if (course == null || registeredCourses.contains(course)) {
             return false;
         }
         registeredCourses.add(course);
         course.getRegisteredStudents().add(this);
-        
+
         return true;
     }
 
+    /**
+     * registers a course to a student and adds the student to the registered student courses while giving all assignments null
+     * @param course the course received
+     * @return true or false based on if the registration worked
+     */
     public boolean dropCourse(Course course) {
-        if (!registeredCourses.contains(course)) {
+        if (course == null || !registeredCourses.contains(course)) {
             return false;
         }
         registeredCourses.remove(course);
