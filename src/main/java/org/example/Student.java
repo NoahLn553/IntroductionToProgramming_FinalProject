@@ -27,6 +27,15 @@ public class Student {
         MALE, FEMALE
     }
 
+    public Student(String studentName, Gender gender, Address address, Department department) {
+        this.studentId = String.format("%06d", nextId++);
+        this.registeredCourses = new ArrayList<>();
+        this.department = department;
+        this.studentName = studentName;
+        this.gender = gender;
+        this.address = address;
+    }
+
     /**
      * registers a course to a student and adds the student to the registered student courses while giving all assignments null
      * @param course the course received
