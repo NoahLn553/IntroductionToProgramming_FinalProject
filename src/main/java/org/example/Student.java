@@ -28,7 +28,7 @@ public class Student {
     }
 
     public Student(String studentName, Gender gender, Address address, Department department) {
-        this.studentId = String.format("%06d", nextId++);
+        this.studentId = String.format("S%06d", nextId++);
         this.registeredCourses = new ArrayList<>();
         this.department = department;
         this.studentName = studentName;
