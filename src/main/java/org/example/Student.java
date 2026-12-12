@@ -47,6 +47,9 @@ public class Student {
         }
         registeredCourses.add(course);
         course.getRegisteredStudents().add(this);
+        for (Assignment assignment : course.getAssignments()) {
+            assignment.getScores().add(null);
+        }
 
         return true;
     }
@@ -62,6 +65,9 @@ public class Student {
         }
         registeredCourses.remove(course);
         course.getRegisteredStudents().remove(this);
+        for (Assignment assignment : course.getAssignments()) {
+            assignment.getScores().clear();
+        }
 
         return true;
     }

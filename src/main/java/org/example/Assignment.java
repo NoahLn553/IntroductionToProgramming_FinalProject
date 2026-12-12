@@ -1,8 +1,15 @@
 package org.example;
 
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.Setter;
+
 import java.util.ArrayList;
 import java.util.Random;
 
+@Getter
+@Setter
+@EqualsAndHashCode
 /**
  * Class of Assignment
  * @author Noah Legon-Nolet
