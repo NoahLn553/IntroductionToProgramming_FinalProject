@@ -7,13 +7,13 @@ import lombok.Setter;
 import java.util.ArrayList;
 import java.util.Random;
 
-@Getter
-@Setter
-@EqualsAndHashCode
 /**
  * Class of Assignment
  * @author Noah Legon-Nolet
  */
+@Getter
+@Setter
+@EqualsAndHashCode
 public class Assignment {
     Random random = new Random();
 
@@ -29,6 +29,9 @@ public class Assignment {
      * @return the assignments average
      */
     public double calcAssignmentAvg() {
+        if (scores == null || scores.isEmpty()) {
+            return 0;
+        }
         double assignmentAvg = 0;
 
         for (int score : scores) {
@@ -36,5 +39,37 @@ public class Assignment {
         }
 
         return (assignmentAvg / scores.size());
+    }
+
+    /**
+     * Generates a random score for each assignment that is assigned to the array list
+     */
+    public void generateRandomScore() {
+        for (int i = 0; i < scores.size(); i++) {
+            int range = random.nextInt(11);
+            int score = 0;
+            if (range == 0) {
+                score = random.nextInt(60);
+            } else if (range <= 2) {
+                score = random.nextInt(60, 70);
+            } else if (range <= 4) {
+                score = random.nextInt(70, 80);
+            } else if (range <= 8) {
+                score = random.nextInt(80, 90);
+            } else {
+                score = random.nextInt(90, 100);
+            }
+
+            scores.set(i,score);
+        }
+    }
+
+    @Override
+    public String toString() {
+        return "Assignment{" +
+                "assignment id='" + assignmentId + '\'' +
+                ",assignment name='" + assignmentName + '\'' +
+                ",weight='" + weight + '\'' +
+                '}';
     }
 }
