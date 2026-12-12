@@ -72,6 +72,10 @@ public class Student {
         return true;
     }
 
+    /**
+     * simplifies the toString()
+     * @return a simplified toString()
+     */
     public String toSimplifiedString() {
         return "Course{" +
                 "student id='" + studentId + '\'' +
