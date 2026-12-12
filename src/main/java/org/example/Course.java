@@ -16,8 +16,43 @@ public class Course {
     private Department department;
     private ArrayList<Assignment> assignments;
     private ArrayList<Student> registeredStudents;
+    private ArrayList<Integer> finalScores;
 
     private static int nextId = 1;
+
+    private boolean isAssignmentWeightValid() {
+        if (assignments == null || assignments.isEmpty()) {
+            return false;
+        }
+
+        double weightSum = 0;
+
+        for (Assignment assignment : assignments) {
+           weightSum += assignment.getWeight();
+        }
+
+        if (weightSum != 100) {
+            return false;
+        } else {
+            return true;
+        }
+    }
+
+    public boolean registerStudent(Student student) {
+        if (student == null || registeredStudents.contains(student)) {
+            return false;
+        }
+
+        registeredStudents.add(student);
+        student.getRegisteredCourses().add(this);
+
+        for (Assignment assignment : assignments) {
+            assignment.getScores().add(null);
+        }
+        finalScores.add(null);
+
+        return true;
+    }
 
     public String toSimplifiedString() {
         return "Course{" +
