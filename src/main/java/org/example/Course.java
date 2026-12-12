@@ -20,6 +20,10 @@ public class Course {
 
     private static int nextId = 1;
 
+    /**
+     * Checks if the assignment weight is valid
+     * @return true or false
+     */
     private boolean isAssignmentWeightValid() {
         if (assignments == null || assignments.isEmpty()) {
             return false;
@@ -38,6 +42,11 @@ public class Course {
         }
     }
 
+    /**
+     * Registers a student to the course class and registers the course to that student and makes assignments grades equal to null
+     * @param student the student registering
+     * @return true or false based on if the registration worked
+     */
     public boolean registerStudent(Student student) {
         if (student == null || registeredStudents.contains(student)) {
             return false;
