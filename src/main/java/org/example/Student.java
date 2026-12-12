@@ -91,7 +91,7 @@ public class Student {
                 ", registered courses=[";
 
         for (Course course : registeredCourses) {
-            message += course.getCourseId() + course.getCourseName() + course.getDepartment();
+            message += String.format("%s, %s, %s",course.getCourseId(), course.getCourseName(), course.getDepartment());
         }
 
         message += ']';
