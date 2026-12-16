@@ -155,4 +155,23 @@ public class Course {
                 ",department='" + department + '\'' +
                 '}';
     }
+
+    @Override
+    public String toString() {
+        String message = "Course{" +
+                "courseid='" + courseId + '\'' +
+                ",coursename='" + courseName + '\'' +
+                ",departmentname='" + department + '\'' +
+                ",assignments='" + assignments + '\'' +
+                "isAssignmentWeightValid='" + isAssignmentWeightValid() + '\'' +
+                ", registeredstudents=[";
+
+        for (Student student : registeredStudents) {
+            message += String.format("%s", student.toSimplifiedString());
+        }
+
+        message += ']';
+
+        return message;
+    }
 }
