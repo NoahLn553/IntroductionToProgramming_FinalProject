@@ -99,6 +99,19 @@ public class Course {
         return averages;
     }
 
+    /**
+     * Generates a random score for each assignment and calculates the final score for each student
+     */
+    public void generateScores() {
+        for (Assignment assignment : assignments) {
+            assignment.generateRandomScore();
+        }
+        int[] avgs = calcStudentsAverage();
+        for (int avg : avgs) {
+            finalScores.add(avg);
+        }
+    }
+
     public String toSimplifiedString() {
         return "Course{" +
                 "course id='" + courseId + '\'' +
