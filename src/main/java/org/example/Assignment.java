@@ -24,6 +24,13 @@ public class Assignment {
 
     private static int nextId = 1;
 
+    public Assignment (String assignmentName, double weight) {
+        this.assignmentName = assignmentName;
+        this.weight = weight;
+        this.assignmentId = String.format("%04d", nextId++);
+        this.scores = new ArrayList<>();
+    }
+
     /**
      * calculates the assignments average between all students
      * @return the assignments average

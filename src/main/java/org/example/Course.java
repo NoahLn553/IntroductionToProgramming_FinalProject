@@ -65,6 +65,18 @@ public class Course {
     }
 
     /**
+     * Adds assignment to the course
+     * @param assignmentName assignment name
+     * @param weight assignment weight
+     * @return true
+     */
+    public boolean addAssignment(String assignmentName, double weight) {
+        Assignment assignment = new Assignment(assignmentName, weight);
+        assignments.add(assignment);
+        return true;
+    }
+
+    /**
      * Calculates the weighted average score of a student
      * @return the average
      */
