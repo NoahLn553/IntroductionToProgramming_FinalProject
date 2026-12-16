@@ -64,7 +64,7 @@ public class Assignment {
             } else if (range <= 8) {
                 score = random.nextInt(80, 90);
             } else {
-                score = random.nextInt(90, 100);
+                score = random.nextInt(90, 101);
             }
 
             scores.set(i,score);

@@ -64,10 +64,15 @@ public class Student {
         if (course == null || !registeredCourses.contains(course)) {
             return false;
         }
+
+        int studentIndex = course.getRegisteredStudents().indexOf(this);
         registeredCourses.remove(course);
         course.getRegisteredStudents().remove(this);
         for (Assignment assignment : course.getAssignments()) {
-            assignment.getScores().clear();
+            ArrayList<Integer> scores = assignment.getScores();
+            if (scores != null && studentIndex < scores.size()) {
+                scores.remove(studentIndex);
+            }
         }
 
         return true;
@@ -78,10 +83,10 @@ public class Student {
      * @return a simplified toString()
      */
     public String toSimplifiedString() {
-        return "Course{" +
+        return "Student{" +
                 "student id='" + studentId + '\'' +
                 ",student name='" + studentName + '\'' +
-                ",department='" + department + '\'' +
+                ",department='" + department.getDepartmentName() + '\'' +
                 '}';
     }
 
@@ -92,11 +97,11 @@ public class Student {
                 ",student name='" + studentName + '\'' +
                 ",gender='" + gender + '\'' +
                 ",address='" + address + '\'' +
-                ",department='" + department + '\'' +
+                ",department='" + department.getDepartmentName() + '\'' +
                 ", registered courses=[";
 
         for (Course course : registeredCourses) {
-            message += String.format("%s, %s, %s",course.getCourseId(), course.getCourseName(), course.getDepartment());
+            message += String.format("%s, %s, %s",course.getCourseId(), course.getCourseName(), course.getDepartment().getDepartmentName());
         }
 
         message += ']';

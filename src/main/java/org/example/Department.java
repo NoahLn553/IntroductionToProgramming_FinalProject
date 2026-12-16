@@ -22,7 +22,7 @@ public class Department {
     public Department(String departmentName) {
         if (isDepartmentNameValid(departmentName)) {
             this.departmentName = Util.toTitleCase(departmentName);
-            this.departmentId = String.format("%02d", nextId++);
+            this.departmentId = String.format("D%02d", nextId++);
         } else {
             this.departmentName = null;
             this.departmentId = null;
@@ -41,7 +41,7 @@ public class Department {
 
         for (int i = 0; i < departmentName.length(); i++) {
             char c = departmentName.charAt(i);
-            if (!Character.isLetter(c) || !Character.isSpaceChar(c)) {
+            if (!Character.isLetter(c) && !Character.isSpaceChar(c)) {
                 return false;
             }
         }

@@ -2,6 +2,11 @@ package util;
 
 public class Util {
     public static String toTitleCase(String str) {
+        if (str == null) {
+            return null;
+        } else if (str.isEmpty()) {
+            return "";
+        }
         String[] words = str.split(" ");
         String str2 = "";
 

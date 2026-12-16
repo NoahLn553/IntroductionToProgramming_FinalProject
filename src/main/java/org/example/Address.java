@@ -10,14 +10,13 @@ import lombok.ToString;
  * @author Noah Legon-Nolet
  */
 @Getter
-@Setter
 @ToString
 @EqualsAndHashCode
 public class Address {
-    private int streetNo;
-    private String street;
-    private String city;
-    private Province province;
+    @Setter private int streetNo;
+    @Setter private String street;
+    @Setter private String city;
+    @Setter private Province province;
     private String postalCode;
 
     public enum Province {
@@ -59,5 +58,11 @@ public class Address {
         }
 
         return true;
+    }
+
+    public void setPostalCode(String postalCode) {
+       if (isPostalCodeValid(postalCode)) {
+           this.postalCode = postalCode.toUpperCase();
+       }
     }
 }

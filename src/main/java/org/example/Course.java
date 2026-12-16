@@ -131,7 +131,7 @@ public class Course {
 
         System.out.printf("%-25s", "");
         for (Assignment assignment : assignments ) {
-            System.out.printf("%s", assignment.getAssignmentName());
+            System.out.printf("%15s", assignment.getAssignmentName());
         }
         System.out.printf("%15s\n", "Final Score");
 
@@ -146,6 +146,8 @@ public class Course {
 
                 if (score >= 0) {
                     System.out.printf("%15d", score);
+                } else {
+                    System.out.printf("%15s", "-");
                 }
             }
             System.out.printf("%15d\n", averages[i]);
@@ -163,7 +165,7 @@ public class Course {
                 "course id='" + courseId + '\'' +
                 ",course name='" + courseName + '\'' +
                 ",credits='" + credits + '\'' +
-                ",department='" + department + '\'' +
+                ",department='" + department.getDepartmentName() + '\'' +
                 '}';
     }
 
@@ -172,13 +174,13 @@ public class Course {
         String message = "Course{" +
                 "courseid='" + courseId + '\'' +
                 ",coursename='" + courseName + '\'' +
-                ",departmentname='" + department + '\'' +
+                ",departmentname='" + department.getDepartmentName() + '\'' +
                 ",assignments='" + assignments + '\'' +
                 "isAssignmentWeightValid='" + isAssignmentWeightValid() + '\'' +
                 ", registeredstudents=[";
 
         for (Student student : registeredStudents) {
-            message += String.format("%s", student.toSimplifiedString());
+            message += String.format("%s, ", student.toSimplifiedString());
         }
 
         message += ']';
