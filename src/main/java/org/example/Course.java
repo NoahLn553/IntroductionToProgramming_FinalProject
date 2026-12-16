@@ -112,6 +112,41 @@ public class Course {
         }
     }
 
+    /**
+     * Displays the scores of each student and the assignment averages and their final scores
+     */
+    public void displayScores() {
+        System.out.printf("Course: %s(%s)\n", courseName, courseId);
+
+        System.out.printf("%-25s", "");
+        for (Assignment assignment : assignments ) {
+            System.out.printf("%s", assignment.getAssignmentName());
+        }
+        System.out.printf("%15s\n", "Final Score");
+
+        int[] averages = calcStudentsAverage();
+        for (int i = 0; i < registeredStudents.size(); i++) {
+            System.out.printf("%-25s", registeredStudents.get(i).getStudentName());
+            for (Assignment assignment : assignments) {
+                int score = -1;
+                if (i < assignment.getScores().size() && assignment.getScores().get(i) !=  null) {
+                    score = assignment.getScores().get(i);
+                }
+
+                if (score >= 0) {
+                    System.out.printf("%15d", score);
+                }
+            }
+            System.out.printf("%15d\n", averages[i]);
+        }
+
+        System.out.printf("%-25s", "Average");
+        for (Assignment assignment : assignments) {
+            System.out.printf("%15d", Math.round(assignment.calcAssignmentAvg()));
+        }
+        System.out.println();
+    }
+
     public String toSimplifiedString() {
         return "Course{" +
                 "course id='" + courseId + '\'' +
