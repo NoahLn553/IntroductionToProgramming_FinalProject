@@ -4,6 +4,7 @@ import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+import util.Util;
 
 /**
  * Class Of Department
@@ -20,7 +21,7 @@ public class Department {
 
     public Department(String departmentName) {
         if (isDepartmentNameValid(departmentName)) {
-            this.departmentName = departmentName;
+            this.departmentName = Util.toTitleCase(departmentName);
             this.departmentId = String.format("%02d", nextId++);
         } else {
             this.departmentName = null;

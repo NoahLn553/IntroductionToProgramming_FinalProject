@@ -3,6 +3,7 @@ package org.example;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
+import util.Util;
 
 import java.util.ArrayList;
 
@@ -31,7 +32,7 @@ public class Student {
         this.studentId = String.format("S%06d", nextId++);
         this.registeredCourses = new ArrayList<>();
         this.department = department;
-        this.studentName = studentName;
+        this.studentName = Util.toTitleCase(studentName);
         this.gender = gender;
         this.address = address;
     }
