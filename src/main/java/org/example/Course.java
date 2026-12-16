@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.Setter;
 
 import java.util.ArrayList;
+import java.util.List;
 
 @EqualsAndHashCode
 @Getter
@@ -61,6 +62,29 @@ public class Course {
         finalScores.add(null);
 
         return true;
+    }
+
+    /**
+     * Calculates the weighted average score of a student
+     * @return the average
+     */
+    public int[] calcStudentsAverage() {
+        int[] averages = new int[registeredStudents.size()];
+        for (int i = 0; i < registeredStudents.size(); i++) {
+            double sum = 0;
+            for (Assignment assignment : assignments) {
+                ArrayList<Integer> scores = assignment.getScores();
+                if (scores == null || i >= scores.size()) {
+                    continue;
+                }
+                int score = scores.get(i);
+                if (score >= 0) {
+                    sum += score * (assignment.getWeight() / 100);
+                }
+            }
+            averages[i] = (int) Math.round(sum);
+        }
+        return averages;
     }
 
     public String toSimplifiedString() {
