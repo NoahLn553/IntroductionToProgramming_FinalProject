@@ -1,5 +1,5 @@
 # IntroductionToProgramming_FinalProject
-**Student Name:** Noah Legon-Nolet
+**Student Name:** Noah Legon-Nolet, 
 **Student Id:** 2664078
 
 # Description #
@@ -21,6 +21,6 @@ This Project is a object orientated system in java that manages address, departm
 **Course:** Checks if the weight is valid, validates if a student can register, calculates a students average, adds assignments to the course, generates scores and displays the scores on a grid.
 
 # Setup #
-Used Java with Junit Jupiter and Lombok
+Used Java with Junit Jupiter and Lombok.
 Git-Bash to add, commit, push
 
