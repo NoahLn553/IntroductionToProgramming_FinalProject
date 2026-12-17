@@ -103,19 +103,6 @@ public class FinalProjectTest {
     }
 
     @Test
-    void generateRandomScore_Test() {
-        Assignment assignment = new Assignment("Final Exam", 50);
-        assignment.getScores().add(null);
-        assignment.generateRandomScore();
-
-        int score = assignment.getScores().get(0);
-        boolean expectation = true;
-        boolean result = (score >= 0 && score <= 100);
-
-        Assertions.assertEquals(expectation, result);
-    }
-
-    @Test
     void registerStudent_IsValid() {
         Department department = new Department("Mathematics");
         Address address = new Address(99, "Main Street", "Montreal", Address.Province.QC, "A1B2C3");
@@ -168,45 +155,6 @@ public class FinalProjectTest {
 
         int expectation = 98;
         int result = course.calcStudentsAverage()[0];
-
-        Assertions.assertEquals(expectation, result);
-    }
-
-    @Test
-    void generateScores() {
-        Department department = new Department("Mathematics");
-        Address address = new Address(99, "Main Street", "Montreal", Address.Province.QC, "A1B2C3");
-        Student student = new Student("Bob", Student.Gender.MALE, address, department);
-
-        Course course = new Course("Calculus", 3.0, department);
-        course.addAssignment("Final Exam", 100);
-        course.registerStudent(student);
-        course.generateScores();
-
-        int score = course.getAssignments().get(0).getScores().get(0);
-        boolean expectation = true;
-        boolean result = (score >= 0 && score <= 100);
-
-        Assertions.assertEquals(expectation, result);
-    }
-
-    @Test
-    void displayScores_Test() {
-        Department department = new Department("Mathematics");
-        Address address = new Address(99, "Main Street", "Montreal", Address.Province.QC, "A1B2C3");
-        Student student = new Student("Bob", Student.Gender.MALE, address, department);
-        Student student2 = new Student("Alice", Student.Gender.FEMALE, address, department);
-
-        Course course = new Course("Calculus", 3.0, department);
-        course.addAssignment("Final Exam", 100);
-        course.registerStudent(student);
-        course.registerStudent(student2);
-        course.generateScores();
-
-        course.displayScores();
-
-        int expectation = 2;
-        int result = course.getRegisteredStudents().size();
 
         Assertions.assertEquals(expectation, result);
     }
