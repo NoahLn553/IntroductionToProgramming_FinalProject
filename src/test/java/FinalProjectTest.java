@@ -8,7 +8,7 @@ public class FinalProjectTest {
     @Test
     void toTitleCase_FullString() {
         String input = "introduction to programming";
-        String expectation = "Introduction To Programming ";
+        String expectation = "Introduction To Programming";
         String result = Util.toTitleCase(input);
 
         Assertions.assertEquals(expectation, result);

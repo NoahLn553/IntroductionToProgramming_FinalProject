@@ -11,13 +11,13 @@ public class Util {
         String str2 = "";
 
         for (int i = 0; i < words.length; i++) {
-            if (words[i] == null) {
-                return "";
+            if (words[i] == null || words[i].isEmpty()) {
+                continue;
             }
             words[i] = words[i].substring(0,1).toUpperCase() + words[i].substring(1).toLowerCase();
             str2 += words[i] + " ";
         }
 
-        return str2;
+        return str2.trim();
     }
 }

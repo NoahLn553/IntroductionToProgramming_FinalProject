@@ -6,7 +6,6 @@ import lombok.Setter;
 import util.Util;
 
 import java.util.ArrayList;
-import java.util.List;
 
 @EqualsAndHashCode
 @Getter
@@ -100,8 +99,8 @@ public class Course {
                 if (scores == null || i >= scores.size()) {
                     continue;
                 }
-                int score = scores.get(i);
-                if (score >= 0) {
+                Integer score = scores.get(i);
+                if (score != null && score >= 0) {
                     sum += score * (assignment.getWeight() / 100);
                 }
             }
@@ -118,8 +117,12 @@ public class Course {
             assignment.generateRandomScore();
         }
         int[] avgs = calcStudentsAverage();
-        for (int avg : avgs) {
-            finalScores.add(avg);
+
+        while (finalScores.size() < registeredStudents.size()) {
+            finalScores.add(null);
+        }
+        for (int i = 0; i < avgs.length; i++) {
+            finalScores.add(i, avgs[i]);
         }
     }
 

@@ -56,9 +56,9 @@ public class Student {
     }
 
     /**
-     * registers a course to a student and adds the student to the registered student courses while giving all assignments null
-     * @param course the course received
-     * @return true or false based on if the registration worked
+     * Drops a registered course from this student and removes their corresponding score entries
+     * @param course the course to drop
+     * @return true or false based on if dropping the course worked
      */
     public boolean dropCourse(Course course) {
         if (course == null || !registeredCourses.contains(course)) {
@@ -104,7 +104,7 @@ public class Student {
             message += String.format("%s, %s, %s",course.getCourseId(), course.getCourseName(), course.getDepartment().getDepartmentName());
         }
 
-        message += ']}';
+        message += "]}";
 
         return message;
     }
