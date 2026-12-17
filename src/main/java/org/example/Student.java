@@ -104,7 +104,7 @@ public class Student {
             message += String.format("%s, %s, %s",course.getCourseId(), course.getCourseName(), course.getDepartment().getDepartmentName());
         }
 
-        message += ']';
+        message += ']}';
 
         return message;
     }

@@ -183,7 +183,7 @@ public class Course {
             message += String.format("%s, ", student.toSimplifiedString());
         }
 
-        message += ']';
+        message += ']}';
 
         return message;
     }
