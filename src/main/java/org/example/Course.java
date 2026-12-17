@@ -160,6 +160,10 @@ public class Course {
         System.out.println();
     }
 
+    /**
+     * simplifies the toString()
+     * @return a simplified toString()
+     */
     public String toSimplifiedString() {
         return "Course{" +
                 "course id='" + courseId + '\'' +
