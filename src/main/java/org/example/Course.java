@@ -122,7 +122,7 @@ public class Course {
             finalScores.add(null);
         }
         for (int i = 0; i < avgs.length; i++) {
-            finalScores.add(i, avgs[i]);
+            finalScores.set(i, avgs[i]);
         }
     }
 
